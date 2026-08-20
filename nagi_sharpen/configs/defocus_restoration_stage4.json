@@ -1,0 +1,32 @@
+{
+  "name": "defocus_restoration_stage4",
+  "purpose": "Primary defocus / soft-focus restoration preset separated from motion-blur experiments.",
+  "checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage4.pt",
+  "source_checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage4.pt",
+  "model": {
+    "architecture": "nagi",
+    "width": 32,
+    "blocks": 2,
+    "middle_blocks": 4,
+    "levels": 3
+  },
+  "inference": {
+    "device": "mps",
+    "gpu_memory_mb": 8192,
+    "tile_size": 768,
+    "overlap": 128,
+    "context": 32,
+    "reference_max_size": 1024,
+    "input_transfer": "linear",
+    "output_transfer": "linear",
+    "preserve_file_color_space": true,
+    "residual_scale": 0.5,
+    "max_residual": 0.08,
+    "artifact_safe": true
+  },
+  "notes": [
+    "This is the branch that looked useful for soft focus / defocus-like restoration.",
+    "Keep this checkpoint separate from motion checkpoints.",
+    "Use output_transfer=srgb only for display exports; keep linear for production float32 arrays."
+  ]
+}

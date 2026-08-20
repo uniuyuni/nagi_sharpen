@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pixi/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Local outputs.
+outputs/
+data/
+reports/*
+!reports/README.md
+!nagi_sharpen/reports/
+!nagi_sharpen/reports/README.md
+
+
+# Sample photos (kept local; referenced by README examples only).
+samples/
+
+# Trained model weights (kept out of the repo; distributed separately).
+nagi_sharpen/checkpoints/*.pt

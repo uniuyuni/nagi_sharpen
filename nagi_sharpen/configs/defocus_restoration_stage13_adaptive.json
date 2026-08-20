@@ -1,0 +1,50 @@
+{
+  "name": "defocus_restoration_stage13_adaptive",
+  "purpose": "Balanced adaptive visible defocus correction using stage13 with local residual-guided strength.",
+  "checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage13_largeblur384.pt",
+  "source_checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage13_largeblur384.pt",
+  "model": {
+    "architecture": "nagi",
+    "width": 32,
+    "blocks": 2,
+    "middle_blocks": 4,
+    "levels": 3
+  },
+  "inference": {
+    "device": "mps",
+    "gpu_memory_mb": 8192,
+    "tile_size": 768,
+    "overlap": 128,
+    "context": 32,
+    "reference_max_size": 1536,
+    "reference_correction_strength": 0.75,
+    "reference_strength_mix": 0.70,
+    "fullres_strength_mix": 0.75,
+    "input_transfer": "linear",
+    "output_transfer": "linear",
+    "preserve_file_color_space": true,
+    "residual_scale": 0.98,
+    "max_residual": 0.16,
+    "artifact_safe": true,
+    "artifact_edge_suppression": 0.25,
+    "artifact_highlight_threshold": 0.92,
+    "artifact_highlight_suppression": 0.45,
+    "adaptive_residual_amount": 0.09,
+    "adaptive_residual_radius": 6,
+    "adaptive_residual_percentile": 94.0,
+    "adaptive_residual_max_scale": 1.11,
+    "adaptive_blur_weight": 0.20,
+    "adaptive_blur_radius": 5,
+    "adaptive_blur_percentile": 90.0,
+    "detail_boost_amount": 0.16,
+    "detail_boost_radius": 2,
+    "detail_boost_threshold": 0.09,
+    "detail_boost_max_residual": 0.065,
+    "detail_boost_residual_weight": 0.18
+  },
+  "notes": [
+    "This preset mildly increases correction locally where the model predicts meaningful residuals.",
+    "It is intended for partially blurred images where uniform strong correction looks artificial, while preserving positive DPDD validation delta.",
+    "It remains float32/linear/HDR-safe and does not clip internally."
+  ]
+}

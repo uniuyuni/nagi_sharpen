@@ -1,0 +1,42 @@
+{
+  "name": "defocus_restoration_stage12_strong",
+  "purpose": "Aggressive preview correction using the stage12 realistic-synthetic-defocus checkpoint.",
+  "checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage12_realistic384.pt",
+  "source_checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage12_realistic384.pt",
+  "model": {
+    "architecture": "nagi",
+    "width": 32,
+    "blocks": 2,
+    "middle_blocks": 4,
+    "levels": 3
+  },
+  "inference": {
+    "device": "mps",
+    "gpu_memory_mb": 8192,
+    "tile_size": 768,
+    "overlap": 128,
+    "context": 32,
+    "reference_max_size": 1536,
+    "reference_correction_strength": 0.75,
+    "reference_strength_mix": 0.70,
+    "fullres_strength_mix": 0.75,
+    "input_transfer": "linear",
+    "output_transfer": "linear",
+    "preserve_file_color_space": true,
+    "residual_scale": 1.15,
+    "max_residual": 0.24,
+    "artifact_safe": true,
+    "artifact_edge_suppression": 0.18,
+    "artifact_highlight_threshold": 0.92,
+    "artifact_highlight_suppression": 0.38,
+    "detail_boost_amount": 1.05,
+    "detail_boost_radius": 2,
+    "detail_boost_threshold": 0.07,
+    "detail_boost_max_residual": 0.16
+  },
+  "notes": [
+    "This is intentionally aggressive and should be inspected at 100%.",
+    "Use it when the goal is to feel the correction clearly, not to maximize PSNR.",
+    "It remains float32/linear/HDR-safe and does not clip internally."
+  ]
+}

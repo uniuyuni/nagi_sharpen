@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nagi-sharpen"
+version = "0.1.0"
+description = "Memory-bounded tiled defocus restoration with PyTorch."
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pillow>=10.0",
+  "torch>=2.0",
+]
+
+[project.optional-dependencies]
+fastio = ["pyvips>=2.2"]
+vision = ["opencv-python>=4.8"]
+data = ["datasets>=2.19", "huggingface-hub>=0.23", "tqdm>=4.66"]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+nagi-sharpen = "nagi_sharpen.cli:main"
+nagi-sharpen-evaluate = "nagi_sharpen.evaluate:evaluate_main"
+nagi-sharpen-inspect = "nagi_sharpen.inspect:inspect_main"
+nagi-sharpen-download = "nagi_sharpen.tools.download_datasets:main"
+nagi-sharpen-contact-sheet = "nagi_sharpen.tools.contact_sheet:main"
+nagi-sharpen-eval-synth = "nagi_sharpen.tools.evaluate_synthetic_defocus:main"
+nagi-sharpen-select-checkpoints = "nagi_sharpen.tools.select_checkpoints:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64"]
+
+[tool.pixi.dependencies]
+python = "3.11.*"
+
+[tool.pixi.pypi-dependencies]
+"nagi-sharpen" = { path = ".", editable = true }
+datasets = ">=2.19"
+"huggingface-hub" = ">=0.23"
+pytest = ">=8.0"
+tqdm = ">=4.66"
+
+[tool.pixi.tasks]
+compile = "python -m compileall nagi_sharpen tests"
+test = "python -m pytest -q"
+download-help = "python -m nagi_sharpen.tools.download_datasets --help"
+train-help = "python -m nagi_sharpen.train --help"
+evaluate-help = "python -m nagi_sharpen.evaluate --help"
+contact-sheet-help = "python -m nagi_sharpen.tools.contact_sheet --help"
+eval-synth-help = "python -m nagi_sharpen.tools.evaluate_synthetic_defocus --help"
+select-checkpoints-help = "python -m nagi_sharpen.tools.select_checkpoints --help"
+check-mps = "python -c \"import torch; print('torch', torch.__version__); print('mps_built', torch.backends.mps.is_built()); print('mps_available', torch.backends.mps.is_available())\""
+smoke = "python -m compileall nagi_sharpen tests && python -m nagi_sharpen.tools.download_datasets --help && python -m nagi_sharpen.train --help && python -m nagi_sharpen.evaluate --help && python -m nagi_sharpen.tools.contact_sheet --help && python -m nagi_sharpen.tools.evaluate_synthetic_defocus --help && python -m nagi_sharpen.tools.select_checkpoints --help"
+
+[tool.setuptools.packages.find]
+include = ["nagi_sharpen*"]
+
+[tool.setuptools.package-data]
+nagi_sharpen = [
+  "README.md",
+  "configs/*.json",
+  "checkpoints/*.json",
+  "checkpoints/*.pt",
+  "reports/*.md",
+]

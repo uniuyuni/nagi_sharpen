@@ -1,0 +1,42 @@
+{
+  "name": "defocus_restoration_stage13_visual",
+  "purpose": "Visible defocus correction using the stage13 large-blur-tuned realistic synthetic-defocus checkpoint plus moderate local detail boost.",
+  "checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage13_largeblur384.pt",
+  "source_checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage13_largeblur384.pt",
+  "model": {
+    "architecture": "nagi",
+    "width": 32,
+    "blocks": 2,
+    "middle_blocks": 4,
+    "levels": 3
+  },
+  "inference": {
+    "device": "mps",
+    "gpu_memory_mb": 8192,
+    "tile_size": 768,
+    "overlap": 128,
+    "context": 32,
+    "reference_max_size": 1536,
+    "reference_correction_strength": 0.75,
+    "reference_strength_mix": 0.70,
+    "fullres_strength_mix": 0.75,
+    "input_transfer": "linear",
+    "output_transfer": "linear",
+    "preserve_file_color_space": true,
+    "residual_scale": 1.0,
+    "max_residual": 0.18,
+    "artifact_safe": true,
+    "artifact_edge_suppression": 0.25,
+    "artifact_highlight_threshold": 0.92,
+    "artifact_highlight_suppression": 0.45,
+    "detail_boost_amount": 0.65,
+    "detail_boost_radius": 2,
+    "detail_boost_threshold": 0.08,
+    "detail_boost_max_residual": 0.12
+  },
+  "notes": [
+    "This is the current visible defocus candidate.",
+    "Stage13 slightly improves large-blur synthetic validation over stage12 while keeping standard synthetic and DPDD-safe behavior stable.",
+    "For metric-first DPDD evaluation use stage5 / dpdd-guard instead."
+  ]
+}

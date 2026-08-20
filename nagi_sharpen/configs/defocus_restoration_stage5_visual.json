@@ -1,0 +1,42 @@
+{
+  "name": "defocus_restoration_stage5_visual",
+  "purpose": "More visible defocus / soft-focus correction using the stage5 DPDD checkpoint plus conservative local detail boost.",
+  "checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage5_dpdd_guard.pt",
+  "source_checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage5_dpdd_guard.pt",
+  "model": {
+    "architecture": "nagi",
+    "width": 32,
+    "blocks": 2,
+    "middle_blocks": 4,
+    "levels": 3
+  },
+  "inference": {
+    "device": "mps",
+    "gpu_memory_mb": 8192,
+    "tile_size": 768,
+    "overlap": 128,
+    "context": 32,
+    "reference_max_size": 1536,
+    "reference_correction_strength": 0.75,
+    "reference_strength_mix": 0.70,
+    "fullres_strength_mix": 0.75,
+    "input_transfer": "linear",
+    "output_transfer": "linear",
+    "preserve_file_color_space": true,
+    "residual_scale": 0.85,
+    "max_residual": 0.14,
+    "artifact_safe": true,
+    "artifact_edge_suppression": 0.35,
+    "artifact_highlight_threshold": 0.92,
+    "artifact_highlight_suppression": 0.55,
+    "detail_boost_amount": 0.35,
+    "detail_boost_radius": 2,
+    "detail_boost_threshold": 0.10,
+    "detail_boost_max_residual": 0.08
+  },
+  "notes": [
+    "This preset is for visible restoration previews, not metric-first evaluation.",
+    "The detail boost is local, float32, linear, HDR-safe, and does not clip values.",
+    "Use stage5 / dpdd-guard when minimizing artifacts is more important than visible change."
+  ]
+}

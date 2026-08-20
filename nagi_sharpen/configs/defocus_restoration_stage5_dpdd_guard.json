@@ -1,0 +1,38 @@
+{
+  "name": "defocus_restoration_stage5_dpdd_guard",
+  "purpose": "DPDD fine-tuned defocus / soft-focus restoration preset selected by validation-aware training.",
+  "checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage5_dpdd_guard.pt",
+  "source_checkpoint": "nagi_sharpen/checkpoints/nagi_sharpen_stage5_dpdd_guard.pt",
+  "model": {
+    "architecture": "nagi",
+    "width": 32,
+    "blocks": 2,
+    "middle_blocks": 4,
+    "levels": 3
+  },
+  "inference": {
+    "device": "mps",
+    "gpu_memory_mb": 8192,
+    "tile_size": 768,
+    "overlap": 128,
+    "context": 32,
+    "reference_max_size": 1536,
+    "reference_correction_strength": 0.75,
+    "reference_strength_mix": 0.70,
+    "fullres_strength_mix": 0.75,
+    "input_transfer": "linear",
+    "output_transfer": "linear",
+    "preserve_file_color_space": true,
+    "residual_scale": 0.85,
+    "max_residual": 0.14,
+    "artifact_safe": true,
+    "artifact_edge_suppression": 0.35,
+    "artifact_highlight_threshold": 0.92,
+    "artifact_highlight_suppression": 0.55
+  },
+  "notes": [
+    "This checkpoint is still a DPDD-domain candidate, not the conservative production default.",
+    "The preset is intentionally less conservative than stage4 while keeping artifact-safe residual attenuation.",
+    "Use output_transfer=srgb only for display exports; keep linear for production float32 arrays."
+  ]
+}

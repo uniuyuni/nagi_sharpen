@@ -1,0 +1,58 @@
+{
+  "primary": {
+    "name": "nagi_sharpen_stage4.pt",
+    "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage4.pt",
+    "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage4.pt",
+    "role": "Best current defocus / soft-focus restoration checkpoint from the prior experiments."
+  },
+  "candidates": {
+    "dpdd_guard": {
+      "name": "nagi_sharpen_stage5_dpdd_guard.pt",
+      "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage5_dpdd_guard.pt",
+      "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage5_dpdd_guard.pt",
+      "role": "DPDD fine-tune candidate selected by validation-aware training. Best current DPDD validation result, not yet the production default."
+    },
+    "stage9_multiscale384": {
+      "name": "nagi_sharpen_stage9_multiscale384.pt",
+      "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage9_multiscale384.pt",
+      "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage9_multiscale384.pt",
+      "role": "Synthetic partial-defocus candidate for more visible subjective correction. Use with stage9-visual or stage9-strong presets."
+    },
+    "stage11_realistic": {
+      "name": "nagi_sharpen_stage11_realistic.pt",
+      "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage11_realistic.pt",
+      "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage11_realistic.pt",
+      "role": "Realistic synthetic-defocus candidate that improves synthetic realistic and mixed validation over stage9. Use with stage11-visual or stage11-strong presets."
+    },
+    "stage12_realistic384": {
+      "name": "nagi_sharpen_stage12_realistic384.pt",
+      "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage12_realistic384.pt",
+      "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage12_realistic384.pt",
+      "role": "Current visible defocus candidate. Continued from stage11 with 384px realistic synthetic-defocus training. Use with stage12-visual or stage12-strong presets."
+    },
+    "stage13_largeblur384": {
+      "name": "nagi_sharpen_stage13_largeblur384.pt",
+      "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage13_largeblur384.pt",
+      "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage13_largeblur384.pt",
+      "role": "Current visible defocus checkpoint. Continued from stage12 with stronger large-radius realistic synthetic defocus. Use with stage13-visual, stage13-strong, stage13-adaptive, stage13-defocus-map, or their strong variants."
+    },
+    "stage14_balanced_long": {
+      "name": "nagi_sharpen_stage14_balanced_long.pt",
+      "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage14_balanced_long.pt",
+      "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage14_balanced_long.pt",
+      "role": "Best current Stage14 balanced candidate selected by pipeline synthetic/paired validation. Use with the stage14 or stage14-balanced preset."
+    },
+    "stage14_pipeline500": {
+      "name": "nagi_sharpen_stage14_pipeline500.pt",
+      "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage14_pipeline500.pt",
+      "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage14_pipeline500.pt",
+      "role": "Stronger Stage14 visual review candidate. Higher synthetic defocus gain than stage14_balanced_long, but slightly negative paired validation. Use with stage14-pipeline500 or stage14-strong-preview."
+    },
+    "stage15_guarded_refine": {
+      "name": "nagi_sharpen_stage15_guarded_refine.pt",
+      "path": "nagi_sharpen/checkpoints/nagi_sharpen_stage15_guarded_refine.pt",
+      "source": "nagi_sharpen/checkpoints/nagi_sharpen_stage15_guarded_refine.pt",
+      "role": "Best current pipeline-scored natural defocus candidate. Low-LR refinement from stage14_balanced_long; improves synthetic defocus and paired mean validation. Use with stage15 for general natural cleanup or stage15-petal-natural for subtle flower-edge cleanup. Generative presets are experimental and not defaults."
+    }
+  }
+}
