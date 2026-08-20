@@ -4,7 +4,7 @@
 
 Key pieces:
 
-- A compact CNN restoration model (`nagi_sharpen.models`) with curated checkpoints under `nagi_sharpen/checkpoints/`.
+- A compact CNN restoration model (`nagi_sharpen.models`) with curated checkpoints distributed via [Hugging Face](https://huggingface.co/uniuyuni/nagi_sharpen) (see [Model checkpoints](#model-checkpoints)).
 - A tiled inference pipeline (`nagi_sharpen.tile_inference.DeblurPipeline`) that handles tiling, blending, color-transfer, and a set of optional inference-time refinements (detail boost, local contrast, defocus-map gating, petal/edge presets, etc.).
 - Named presets (`nagi_sharpen.presets`) that bundle a checkpoint with a tuned `DeblurConfig`.
 - A blur-detection heuristic (`nagi_sharpen.blur_detection`) for quickly triaging whether a photo needs restoration.
@@ -36,6 +36,39 @@ pip install -e ".[vision]"  # opencv-python for extra blur-metric backends
 pip install -e ".[data]"    # datasets/huggingface-hub/tqdm for dataset download tools
 pip install -e ".[test]"    # pytest
 ```
+
+## Model checkpoints
+
+The trained weights are **not** in this repository — they live on the Hugging Face Hub at
+[uniuyuni/nagi_sharpen](https://huggingface.co/uniuyuni/nagi_sharpen). Download them into
+`nagi_sharpen/checkpoints/` before running any command that needs a model:
+
+```bash
+pip install huggingface-hub  # or: pip install -e ".[data]"
+hf download uniuyuni/nagi_sharpen --include "*.pt" --local-dir nagi_sharpen/checkpoints
+```
+
+Or from Python:
+
+```python
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    "uniuyuni/nagi_sharpen",
+    allow_patterns=["*.pt", "MANIFEST.json"],
+    local_dir="nagi_sharpen/checkpoints",
+)
+```
+
+To fetch only the recommended checkpoint instead of all of them (~103 MB total):
+
+```bash
+hf download uniuyuni/nagi_sharpen nagi_sharpen_stage15_guarded_refine.pt \
+    --local-dir nagi_sharpen/checkpoints
+```
+
+`MANIFEST.json` in that repository describes what each checkpoint is for, and
+[docs/NATURAL_PRESETS.md](docs/NATURAL_PRESETS.md) maps them to the named presets.
 
 ## Command-line usage
 

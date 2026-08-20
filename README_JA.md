@@ -4,7 +4,7 @@
 
 主な構成要素:
 
-- コンパクトなCNN復元モデル(`nagi_sharpen.models`)。厳選されたチェックポイントが `nagi_sharpen/checkpoints/` にあります。
+- コンパクトなCNN復元モデル(`nagi_sharpen.models`)。厳選されたチェックポイントは [Hugging Face](https://huggingface.co/uniuyuni/nagi_sharpen) で配布しています([モデルのチェックポイント](#モデルのチェックポイント)を参照)。
 - タイル分割推論パイプライン(`nagi_sharpen.tile_inference.DeblurPipeline`)。タイル分割、ブレンド、カラートランスファーに加え、ディテールブースト・ローカルコントラスト・デフォーカスマップによるゲーティング・花びら/エッジ向けプリセットなど、任意の推論時リファインメントを扱います。
 - チェックポイントとチューニング済みの `DeblurConfig` をひとまとめにした名前付きプリセット(`nagi_sharpen.presets`)。
 - 写真が復元を必要とするかを素早く判定するためのブラー検出ヒューリスティック(`nagi_sharpen.blur_detection`)。
@@ -36,6 +36,39 @@ pip install -e ".[vision]"  # ブラー指標の追加バックエンド用のop
 pip install -e ".[data]"    # データセットダウンロードツール用のdatasets/huggingface-hub/tqdm
 pip install -e ".[test]"    # pytest
 ```
+
+## モデルのチェックポイント
+
+学習済みの重みはこのリポジトリには**含まれていません**。Hugging Face Hub の
+[uniuyuni/nagi_sharpen](https://huggingface.co/uniuyuni/nagi_sharpen) に置いてあります。
+モデルを使うコマンドを実行する前に、`nagi_sharpen/checkpoints/` へダウンロードしてください:
+
+```bash
+pip install huggingface-hub  # または: pip install -e ".[data]"
+hf download uniuyuni/nagi_sharpen --include "*.pt" --local-dir nagi_sharpen/checkpoints
+```
+
+Pythonから取得する場合:
+
+```python
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    "uniuyuni/nagi_sharpen",
+    allow_patterns=["*.pt", "MANIFEST.json"],
+    local_dir="nagi_sharpen/checkpoints",
+)
+```
+
+全部(合計約103MB)ではなく推奨チェックポイントだけを取得する場合:
+
+```bash
+hf download uniuyuni/nagi_sharpen nagi_sharpen_stage15_guarded_refine.pt \
+    --local-dir nagi_sharpen/checkpoints
+```
+
+各チェックポイントの用途は同リポジトリの `MANIFEST.json` に記載しています。
+プリセットとの対応は [docs/NATURAL_PRESETS.md](docs/NATURAL_PRESETS.md) を参照してください。
 
 ## コマンドラインからの使い方
 
