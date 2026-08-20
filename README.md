@@ -187,3 +187,24 @@ pixi run check-mps
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) — training/experiment history behind each stage.
 - [docs/ARTIFACTS.md](docs/ARTIFACTS.md) / [docs/CLEANUP_CANDIDATES.md](docs/CLEANUP_CANDIDATES.md) — generated-artifact layout and retention notes.
 - [README_JA.md](README_JA.md) — Japanese translation of this document.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). Commercial use is permitted, for both
+the source code and the released checkpoints.
+
+### Acknowledgements
+
+The checkpoints were trained on the **DPDD** dataset (Abuolaim & Brown, *Defocus Deblurring
+Using Dual-Pixel Data*, ECCV 2020), which is released under the MIT License, and on
+synthetic defocus generated from its sharp targets. If you use this project in research,
+please also cite the DPDD paper:
+
+```bibtex
+@inproceedings{abuolaim2020defocus,
+  title     = {Defocus Deblurring Using Dual-Pixel Data},
+  author    = {Abuolaim, Abdullah and Brown, Michael S.},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2020}
+}
+```

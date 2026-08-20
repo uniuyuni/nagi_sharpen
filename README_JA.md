@@ -187,3 +187,24 @@ pixi run check-mps
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) — 各ステージの背景にある学習・実験の履歴。
 - [docs/ARTIFACTS.md](docs/ARTIFACTS.md) / [docs/CLEANUP_CANDIDATES.md](docs/CLEANUP_CANDIDATES.md) — 生成物のレイアウトと保持方針。
 - [README.md](README.md) — 本ドキュメントの英語版。
+
+## ライセンス
+
+[Apache License 2.0](LICENSE) で公開しています。ソースコード・配布チェックポイントとも
+商用利用が可能です。
+
+### 謝辞
+
+チェックポイントは **DPDD** データセット(Abuolaim & Brown, *Defocus Deblurring Using
+Dual-Pixel Data*, ECCV 2020 / MITライセンス)と、その sharp target から生成した合成ボケを
+用いて学習しています。研究で本プロジェクトを利用する場合は、DPDD論文もあわせて引用して
+ください:
+
+```bibtex
+@inproceedings{abuolaim2020defocus,
+  title     = {Defocus Deblurring Using Dual-Pixel Data},
+  author    = {Abuolaim, Abdullah and Brown, Michael S.},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2020}
+}
+```
